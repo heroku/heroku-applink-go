@@ -62,6 +62,11 @@ jobs:
           OLD_VERSION: ${{ steps.old-version.outputs.version }}
           BUMP: ${{ inputs.bump }}
 
+      - name: Update version
+        run: sed --in-place --regexp-extended "s~^const Version = \"[^\"]*\"$~const Version = \"${NEW_VERSION}\"~" applink.go
+        env:
+          NEW_VERSION: ${{ steps.new-version.outputs.version }}
+
       - name: Update changelog
         run: |
           DATE_TODAY="$(date --utc --iso-8601)"
