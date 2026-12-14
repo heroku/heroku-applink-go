@@ -23,7 +23,7 @@ import (
 )
 
 // Version is the version of the SDK.
-const Version = "0.1.0"
+const Version = "2.0.0"
 
 const userAgent = "heroku-applink-go/" + Version
 

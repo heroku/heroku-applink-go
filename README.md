@@ -5,7 +5,7 @@ The Heroku AppLink SDK lets Heroku apps find out who invoked them from Salesforc
 ## Installation
 
 ```sh
-go get github.com/heroku/heroku-applink-go
+go get github.com/heroku/heroku-applink-go/v2
 ```
 
 Requires Go 1.25 or newer.
@@ -15,7 +15,7 @@ Requires Go 1.25 or newer.
 When Salesforce invokes your app through AppLink, `applink.ParseInvocationContext` decodes the `x-client-context` header of the request. It takes a function that returns the value of the header with the given name, such as `Header.Get` of a `net/http` request:
 
 ```go
-import applink "github.com/heroku/heroku-applink-go"
+import applink "github.com/heroku/heroku-applink-go/v2"
 
 http.HandleFunc("POST /accounts", func(w http.ResponseWriter, r *http.Request) {
 	invocation, err := applink.ParseInvocationContext(r.Header.Get)

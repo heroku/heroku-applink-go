@@ -14,7 +14,7 @@ import (
 	"net/http"
 	"os"
 
-	applink "github.com/heroku/heroku-applink-go"
+	applink "github.com/heroku/heroku-applink-go/v2"
 )
 
 func ExampleParseInvocationContext() {
