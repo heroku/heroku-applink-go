@@ -71,7 +71,9 @@ jobs:
 
       - name: Request new version from the Go module proxy
         # The proxy only picks up a new tag once someone requests it. Requesting it here makes it show up on pkg.go.dev right away.
-        run: curl --fail --silent --show-error --retry 5 --retry-all-errors "https://proxy.golang.org/github.com/${REPOSITORY}/@v/v${VERSION}.info"
+        # From v2 on, the module path carries a major version suffix, so it's read from go.mod instead of derived from the repository name.
+        run: |
+          MODULE="$(awk '$1 == "module" { print $2 }' go.mod)"
+          curl --fail --silent --show-error --retry 5 --retry-all-errors "https://proxy.golang.org/${MODULE}/@v/v${VERSION}.info"
         env:
-          REPOSITORY: ${{ github.repository }}
           VERSION: ${{ steps.new-version.outputs.version }}
